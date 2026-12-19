@@ -3,7 +3,8 @@
 interference with ns-3.
 
 Runs the `mlrs-link` example of the ns-3 `lr20xx` module (fork ipmgroup/ns-3-dev-git, branch
-mlrs-sim) and writes:
+lr20xx-sim: the shared ns-3 branch of all LR20xx projects, upstream MRs !3161 and !3163 plus the
+project examples) and writes:
   OUT/raw.csv      every simulated point
   OUT/range.csv    range per case (see --lq-limit)
   OUT/summary.md   the tables in Markdown
@@ -125,7 +126,7 @@ def main():
     ns3 = os.environ.get("NS3_DIR")
     if not ns3:
         sys.exit("set NS3_DIR to the ns-3 tree with the lr20xx module "
-                 "(ipmgroup/ns-3-dev-git, branch mlrs-sim)")
+                 "(ipmgroup/ns-3-dev-git, branch lr20xx-sim)")
     binpath = binary(ns3)
     os.makedirs(a.out, exist_ok=True)
     if a.quick:

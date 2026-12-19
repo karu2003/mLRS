@@ -5,17 +5,18 @@ every mode mLRS offers on that radio, on 868 MHz, 915 MHz FCC and 2.4 GHz, at se
 powers, with and without fading and interference.
 
 The radio model is the `lr20xx` module in the ns-3 fork
-[ipmgroup/ns-3-dev-git](https://github.com/ipmgroup/ns-3-dev-git), branch `mlrs-sim`: upstream ns-3
-has no LR20xx model (and no FLRC). The module is a packet-level model: time on air from the Semtech
-LR20xx driver, sensitivity from the LR20xx datasheet, a bit error model anchored at that
-sensitivity, adjacent channel and blocking rejection, Rician fading for a moving vehicle, and a
-spherical-earth propagation model (ITU-R P.526). Details and limits: `src/lr20xx/doc/lr20xx.rst`
-there.
+[ipmgroup/ns-3-dev-git](https://github.com/ipmgroup/ns-3-dev-git), branch `lr20xx-sim`: the shared
+ns-3 branch used by all LR20xx projects (upstream merge requests !3161 smooth earth and !3163
+lr20xx, plus the project examples). Upstream ns-3 has no LR20xx model (and no FLRC). The module is a
+packet-level model: time on air from the Semtech LR20xx driver, sensitivity from the LR20xx
+datasheet, a bit error model anchored at that sensitivity, adjacent channel and blocking rejection,
+Rician fading for a moving vehicle, and a spherical-earth propagation model (ITU-R P.526). Details
+and limits: `src/lr20xx/doc/lr20xx.rst` there.
 
 ## Run
 
 ```sh
-git clone -b mlrs-sim https://github.com/ipmgroup/ns-3-dev-git.git ns-3-dev
+git clone -b lr20xx-sim https://github.com/ipmgroup/ns-3-dev-git.git ns-3-dev
 cd ns-3-dev
 ./ns3 configure -d optimized --enable-examples --enable-tests \
     --enable-modules=lr20xx,propagation,mobility,network,core
